@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaunaCraft</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- PayPal LIVE -->
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_LIVE_CLIENT_ID&currency=USD&intent=capture"></script>
+</head>
+
+<body>
+
+<header class="fade-in">
+  <h1>SaunaCraft</h1>
+  <p>Luxury Sauna Experience Worldwide</p>
+  <button class="btn" onclick="scrollToSection('shop')">Shop Now</button>
+</header>
+
+<section id="shop" class="fade-in">
+  <h2>Our Premium Saunas</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355">
+      <h3>Finnish Sauna</h3>
+      <p>Traditional high heat relaxation.</p>
+      <div class="price">$2,500</div>
+      <button class="btn" onclick="selectProduct('Finnish Sauna',2500)">Order</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+      <h3>Infrared Sauna</h3>
+      <p>Deep tissue heat therapy.</p>
+      <div class="price">$3,000</div>
+      <button class="btn" onclick="selectProduct('Infrared Sauna',3000)">Order</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e">
+      <h3>Barrel Sauna</h3>
+      <p>Outdoor luxury experience.</p>
+      <div class="price">$4,000</div>
+      <button class="btn" onclick="selectProduct('Barrel Sauna',4000)">Order</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- REELS / VIDEO -->
+<section id="gallery" class="fade-in">
+  <h2>Sauna Experience</h2>
+  <div class="grid">
+    <video autoplay muted loop>
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop>
+      <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="depositSection">
+  <h2>Complete Your Order</h2>
+
+  <input id="name" placeholder="Full Name">
+  <input id="email" placeholder="Email">
+  <input id="location" placeholder="Country / Address">
+
+  <p id="productInfo"></p>
+  <p id="depositInfo"></p>
+
+  <div id="paypal-button-container"></div>
+</section>
+
+<footer>
+  <p>© 2026 SaunaCraft | Global Delivery</p>
+</footer>
+
+<script>
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function selectProduct(product, price){
+  const deposit = (price * 0.2).toFixed(2);
+
+  document.getElementById('depositSection').style.display = 'block';
+  document.getElementById('productInfo').innerText = product;
+  document.getElementById('depositInfo').innerText = "Deposit: $" + deposit;
+
+  renderPayPal(product, deposit);
+}
+
+function renderPayPal(product, deposit){
+  document.getElementById('paypal-button-container').innerHTML = "";
+
+  paypal.Buttons({
+    createOrder: (data, actions) => {
+      return actions.order.create({
+        purchase_units: [{
+          description: product,
+          amount: { value: deposit }
+        }]
+      });
+    },
+
+    onApprove: (data, actions) => {
+      return actions.order.capture().then(details => {
+
+        const order = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          location: document.getElementById("location").value,
+          product,
+          deposit
+        };
+
+        let orders = JSON.parse(localStorage.getItem("orders")) || [];
+        orders.push(order);
+        localStorage.setItem("orders", JSON.stringify(orders));
+
+        window.location.href = "success.html";
+      });
+    }
+  }).render('#paypal-button-container');
+}
+
+/* Scroll Animation */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+});
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
