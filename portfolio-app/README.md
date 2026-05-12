@@ -1,18 +1,120 @@
-# React + Vite
+#  React Portfolio SPA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+##  Project Description
 
-Currently, two official plugins are available:
+This project is a **Single Page Application (SPA)** built with React that allows users to showcase and manage their projects in a dynamic and interactive way.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It simulates a real-world portfolio platform where a developer or creative agency can display their work and update it easily without reloading the page.
 
-## React Compiler
+---
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+##  Features
 
-Note: This will impact Vite dev & build performances.
+*  **Landing Page** – Displays all projects in a clean layout
+*  **Add Project Form** – Users can add new projects dynamically
+*  **Search Functionality** – Filter projects by title or description
+* ⚡ **Real-time Updates** – UI updates instantly using React state
+*  **Responsive Design** – Works across different screen sizes
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+##  Technologies Used
+
+* React (Vite)
+* JavaScript (ES6+)
+* CSS (Flexbox & Grid)
+* React Router DOM
+* Git & GitHub
+
+---
+
+##  Concepts Applied
+
+* Component-based architecture
+* State management using `useState`
+* Event handling in forms
+* Conditional rendering
+* Props for data sharing between components
+
+---
+
+##  Project Structure
+
+```
+src/
+ ├── components/
+ │    ├── Navbar.jsx
+ │    ├── SearchBar.jsx
+ │    ├── ProjectForm.jsx
+ │    ├── ProjectList.jsx
+ │    ├── ProjectCard.jsx
+ │
+ ├── pages/
+ │    ├── Home.jsx
+ │
+ ├── App.jsx
+ ├── main.jsx
+ └── index.css
+```
+
+---
+
+## ▶ How to Run the Project
+
+1. Clone the repository:
+
+```
+git clone <your-repo-link>
+```
+
+2. Navigate into the project folder:
+
+```
+cd portfolio-app
+```
+
+3. Install dependencies:
+
+```
+npm install
+```
+
+4. Start the development server:
+
+```
+npm run dev
+```
+
+5. Open in browser:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🧪 Testing
+
+Basic testing can be done using Jest and React Testing Library to ensure components render correctly and functionality works as expected.
+
+---
+
+##  Future Improvements
+
+*  Edit existing projects
+*  Delete projects
+*  Connect to a backend API
+*  Add images to projects
+*  Add project links (GitHub/demo)
+
+---
+
+## 👤 Author
+
+**Brian**
+Frontend Developer (React)
+
+---
+
+##  License
+
